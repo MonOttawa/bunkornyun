@@ -1,0 +1,119 @@
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="footer-brand-name">Bunkorn Yun</span>
+      <p>Entrepreneur, promoteur immobilier et philanthrope montréalais</p>
+      <p class="footer-company">{globals.company}</p>
+    </div>
+
+    <div class="footer-nav">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="/projets/">Projets</a></li>
+        <li><a href="/a-propos/">À propos</a></li>
+        <li><a href="/nouvelles/">Nouvelles</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p><a :href="'mailto:' + globals.email">{globals.email}</a></p>
+      <p><a :href="globals.linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
+      <p><a :href="globals.devkeyplus_url" target="_blank" rel="noopener">Développement Key Plus</a></p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Bunkorn Yun. Tous droits réservés.</p>
+  </div>
+</div>
+
+<style>
+.footer {
+  background: var(--bg-alt);
+  margin-top: 4rem;
+  border-top: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem 2rem 2rem;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2rem;
+}
+
+.footer-brand-name {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.footer-brand p {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.footer-company {
+  font-weight: 500;
+}
+
+.footer-nav h4,
+.footer-contact h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-nav a,
+.footer-contact a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-nav a:hover,
+.footer-contact a:hover {
+  color: var(--primary);
+}
+
+.footer-contact p {
+  margin: 0 0 0.5rem;
+}
+
+.footer-bottom {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+</style>

@@ -1,0 +1,48 @@
+/* Contact page styles */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-info {
+  background: var(--bg-alt);
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+}
+
+.contact-info h3 {
+  font-family: var(--font-heading);
+  color: var(--primary-dark);
+  margin-bottom: 1.5rem;
+  font-size: 1.2rem;
+}
+
+.contact-info-item {
+  margin-bottom: 1.5rem;
+}
+
+.contact-info-item strong {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+
+.contact-info-item p {
+  margin: 0;
+}
+
+.contact-info-item a {
+  color: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+}

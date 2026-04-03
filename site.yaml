@@ -1,0 +1,20 @@
+title: Bunkorn Yun
+description: Entrepreneur, promoteur immobilier et philanthrope montréalais
+lang: fr
+charset: utf-8
+og_image: /img/og-image.jpg
+favicon: /favicon.ico
+
+# Google Site Verification (preserved from original site)
+google_site_verification: jSr9Gogm7CfMqdFCJB9FChy5SO05GowJk9BdII0GsHI
+
+# Custom data available as {globals.xxx} in components
+globals:
+  company: Développement Key Plus inc.
+  email: info@devkeyplus.com
+  phone: ""
+  linkedin: https://ca.linkedin.com/pub/bunkorn-yun/17/225/185
+  devkeyplus_url: https://www.devkeyplus.ca
+  c3_url: https://www.c3cavendish.com
+  innova_url: https://innovacondos.com
+  uhbe_url: https://uhbe.org

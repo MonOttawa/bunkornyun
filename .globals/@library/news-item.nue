@@ -1,0 +1,52 @@
+<article class="news-item">
+  <time class="news-item-date">{date}</time>
+  <h3>
+    <a :href="link" :if="link">{title}</a>
+    <span :if="!link">{title}</span>
+  </h3>
+  <p><slot/></p>
+</article>
+
+<style>
+.news-item {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-item:first-child {
+  padding-top: 0;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-item-date {
+  font-size: 0.85rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.news-item h3 {
+  font-family: var(--font-heading);
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.3rem;
+}
+
+.news-item h3 a {
+  color: var(--text);
+  transition: color var(--transition);
+}
+
+.news-item h3 a:hover {
+  color: var(--primary);
+}
+
+.news-item p {
+  color: var(--text-light);
+  line-height: 1.7;
+}
+</style>

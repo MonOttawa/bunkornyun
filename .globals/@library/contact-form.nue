@@ -1,0 +1,181 @@
+<div class="contact-form-wrapper">
+  <p class="contact-intro">Vous désirez contacter M. Yun pour un de vos projets? Complétez simplement ce formulaire.</p>
+
+  <form @submit.prevent="submit" class="contact-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="salutation">Salutation</label>
+        <select id="salutation" name="salutation" v-model="form.salutation">
+          <option value="m">M.</option>
+          <option value="mme">Mme</option>
+          <option value="mlle">Mlle</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row form-row-2">
+      <div class="form-group">
+        <label for="prenom">Prénom *</label>
+        <input id="prenom" name="prenom" type="text" required v-model="form.prenom" placeholder="Votre prénom">
+      </div>
+      <div class="form-group">
+        <label for="nom">Nom *</label>
+        <input id="nom" name="nom" type="text" required v-model="form.nom" placeholder="Votre nom">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="courriel">Courriel *</label>
+        <input id="courriel" name="courriel" type="email" required v-model="form.courriel" placeholder="votre@courriel.com">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="telephone">Téléphone</label>
+        <input id="telephone" name="telephone" type="tel" v-model="form.telephone" placeholder="(514) 000-0000">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="message">Commentaire ou suggestion *</label>
+        <textarea id="message" name="message" rows="5" required v-model="form.message" placeholder="Votre message..."></textarea>
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary" :disabled="submitting">
+      {submitting ? 'Envoi en cours...' : 'Soumettre'}
+    </button>
+
+    <p class="form-status" :if="status" :class="statusType">{status}</p>
+  </form>
+</div>
+
+<script client>
+export default {
+  form: {
+    salutation: 'm',
+    prenom: '',
+    nom: '',
+    courriel: '',
+    telephone: '',
+    message: ''
+  },
+  submitting: false,
+  status: '',
+  statusType: 'success',
+
+  async submit() {
+    this.submitting = true
+    this.status = ''
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(this.form)
+      })
+
+      if (res.ok) {
+        this.status = 'Merci! Votre message a été envoyé avec succès.'
+        this.statusType = 'success'
+        this.form = { salutation: 'm', prenom: '', nom: '', courriel: '', telephone: '', message: '' }
+      } else {
+        throw new Error('Erreur serveur')
+      }
+    } catch (e) {
+      this.status = 'Une erreur est survenue. Veuillez réessayer ou contacter info@devkeyplus.com directement.'
+      this.statusType = 'error'
+    }
+
+    this.submitting = false
+  }
+}
+</script>
+
+<style>
+.contact-form-wrapper {
+  max-width: 640px;
+}
+
+.contact-intro {
+  color: var(--text-light);
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(200, 150, 62, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-status {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.form-status.success {
+  color: #2d8a4e;
+}
+
+.form-status.error {
+  color: #c0392b;
+}
+
+@media (max-width: 768px) {
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

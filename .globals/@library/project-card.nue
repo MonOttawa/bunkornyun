@@ -1,0 +1,84 @@
+<div class="project-card">
+  <div class="project-card-image">
+    <img :src="image" :alt="title" loading="lazy">
+  </div>
+  <div class="project-card-body">
+    <h3><a :href="url" target="_blank" rel="noopener">{title}</a></h3>
+    <p><slot/></p>
+    <a :href="url" target="_blank" rel="noopener" class="btn btn-outline project-card-cta">
+      Voir le projet →
+    </a>
+  </div>
+</div>
+
+<style>
+.project-card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 2px 16px var(--shadow);
+  transition: all var(--transition);
+}
+
+.project-card:hover {
+  box-shadow: 0 8px 32px var(--shadow-lg);
+}
+
+.project-card-image {
+  overflow: hidden;
+}
+
+.project-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-card-image img {
+  transform: scale(1.05);
+}
+
+.project-card-body {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-card-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.project-card-body h3 a {
+  color: var(--text);
+}
+
+.project-card-body h3 a:hover {
+  color: var(--primary);
+}
+
+.project-card-body p {
+  color: var(--text-light);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.project-card-cta {
+  align-self: flex-start;
+}
+
+@media (max-width: 768px) {
+  .project-card {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card-image {
+    aspect-ratio: 16/9;
+  }
+}
+</style>
