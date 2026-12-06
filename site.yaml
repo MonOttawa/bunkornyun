@@ -1,9 +1,16 @@
 title: Bunkorn Yun
 description: Entrepreneur, promoteur immobilier et philanthrope montréalais
-lang: fr
-charset: utf-8
-og_image: /img/og-image.jpg
-favicon: /favicon.ico
+
+# Default metadata for all pages (Nue 2.0 reads these from the `meta` block).
+# `language` drives the <html lang> attribute; `title_template` renders the
+# <title> as "<page title> — Bunkorn Yun".
+meta:
+  language: fr-CA
+  title: Bunkorn Yun
+  title_template: "%s — Bunkorn Yun"
+  description: Entrepreneur, promoteur immobilier et philanthrope montréalais
+  favicon: /favicon.ico
+  og_image: /img/hero-accueil.jpg
 
 # Google Site Verification (preserved from original site)
 google_site_verification: jSr9Gogm7CfMqdFCJB9FChy5SO05GowJk9BdII0GsHI
