@@ -32,5 +32,19 @@ description: Actualités et événements liés aux projets et engagements de Bun
 
       L'École Félix-Antoine pourra continuer ses activités dans ces nouveaux locaux grâce à la collaboration du conseiller Étienne Brunet et de M. Bunkorn Yun, qui a accepté de verser la somme de 13 600 $ couvrant les frais de déménagement.
 
+    [news-item]
+      date: 13 février 2012
+      title: Au-delà de 200 000 $ amassés pour la Société de l'Alzheimer de la Rive-Sud
+      link: /nouvelles/2012-02-13-bal-du-dragon-alzheimer/
+
+      Le Bal du Dragon 2009 a dépassé son objectif initial de 160 000 $ et permis d'amasser plus de 200 000 $ au bénéfice de la Société de l'Alzheimer de la Rive-Sud.
+
+    [news-item]
+      date: 1 mars 2004
+      title: Semaine d'action contre le racisme
+      link: /nouvelles/2004-03-01-semaine-action-contre-racisme/
+
+      Le programme COBRA a mobilisé 14 postes de quartier et des unités du Service de police de Montréal auprès des communautés ethnoculturelles de la ville.
+
   </div>
 </section>
